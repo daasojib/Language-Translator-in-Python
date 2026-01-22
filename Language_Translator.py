@@ -30,6 +30,7 @@ async def translate():
 root = tk.Tk()
 root.title("Mr.Das language Translator")
 root.minsize(700,600)
+root.configure(bg="#f4f6fb")
 root.resizable(False,False)
 
 root.option_add("*TCombobox*Listbox.font",("normal",15))
@@ -39,13 +40,14 @@ text1 = tk.Text(root,font=('normal',15), padx=10,pady=10)
 text1.place(width=600,height=200, x=50,y=50)
 
 combo = ttk.Combobox(root,values=language_name,state='readonly')
-combo.place(x=50,y=280)
+combo.place(x=300,y=277)
 combo.set("Choose Your Language")
 
 button = tk.Button(root,text="Translate",font =("normal",15),bg="pink",command= lambda:asyncio.run(translate()))
-button.place(x=310,y=270)
+button.place(x=550,y=270)
 
 text2 = tk.Text(root,font=('normal',15), padx=10,pady=10)
 text2.place(width=600, height=200, x=50,y=350)
+
 
 root.mainloop()
